@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs CAVEMAN ULTRA for Claude Code:
-#   1. skill  caveman  -> ~/.claude/skills/caveman
+#   1. skills caveman, ultracave, megacave -> ~/.claude/skills/
 #   2. statusline       -> ~/.claude/statusline-caveman.sh + settings.json
 #   3. auto-activation  -> block injected into ~/.claude/CLAUDE.md
 # Idempotent: running it again does not duplicate anything.
@@ -18,10 +18,12 @@ STATUSLINE_CMD="~/.claude/statusline-caveman.sh"
 
 mkdir -p "$CLAUDE_DIR/skills"
 
-# 1. skill
-echo "==> caveman skill"
-rm -rf "$CLAUDE_DIR/skills/caveman"
-cp -r "$REPO_DIR/skills/caveman" "$CLAUDE_DIR/skills/caveman"
+# 1. skills
+echo "==> caveman skills"
+for s in caveman ultracave megacave; do
+  rm -rf "$CLAUDE_DIR/skills/$s"
+  cp -r "$REPO_DIR/skills/$s" "$CLAUDE_DIR/skills/$s"
+done
 
 # 2. statusline script + settings.json
 echo "==> statusline"
@@ -80,7 +82,14 @@ fi
 # 3. auto-activation block in CLAUDE.md (between markers, replaceable)
 echo "==> auto-activation in CLAUDE.md"
 touch "$CLAUDE_MD"
-if grep -qF "$BEGIN" "$CLAUDE_MD"; then
+if grep -qxF "$BEGIN" "$CLAUDE_MD"; then
+  # without the END marker the removal below would delete the rest of the file
+  if ! grep -qxF "$END" "$CLAUDE_MD"; then
+    echo "error: $CLAUDE_MD has '$BEGIN' but not '$END'." >&2
+    echo "       Add the END line after the caveman section and run this again." >&2
+    exit 1
+  fi
+  cp "$CLAUDE_MD" "$CLAUDE_MD.bak"
   # remove the old block
   awk -v b="$BEGIN" -v e="$END" '
     $0==b{skip=1} !skip{print} $0==e{skip=0}' "$CLAUDE_MD" > "$CLAUDE_MD.tmp"
