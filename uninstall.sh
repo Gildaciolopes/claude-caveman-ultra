@@ -8,7 +8,7 @@ CLAUDE_MD="$CLAUDE_DIR/CLAUDE.md"
 BEGIN="<!-- BEGIN CAVEMAN ULTRA -->"
 END="<!-- END CAVEMAN ULTRA -->"
 
-rm -rf "$CLAUDE_DIR/skills/caveman"
+rm -rf "$CLAUDE_DIR/skills/caveman" "$CLAUDE_DIR/skills/ultracave" "$CLAUDE_DIR/skills/megacave"
 rm -f  "$CLAUDE_DIR/statusline-caveman.sh"
 
 # Drop .statusLine with whichever JSON tool is available, keeping the rest.
@@ -44,7 +44,9 @@ if [ -s "$SETTINGS" ] && ! del_statusline; then
   echo "         Remove the \"statusLine\" key by hand."
 fi
 
-if [ -f "$CLAUDE_MD" ] && grep -qF "$BEGIN" "$CLAUDE_MD"; then
+if [ -f "$CLAUDE_MD" ] && grep -qxF "$BEGIN" "$CLAUDE_MD" && ! grep -qxF "$END" "$CLAUDE_MD"; then
+  echo "warning: $CLAUDE_MD has no '$END' line; left untouched. Remove the section by hand."
+elif [ -f "$CLAUDE_MD" ] && grep -qxF "$BEGIN" "$CLAUDE_MD"; then
   awk -v b="$BEGIN" -v e="$END" '
     $0==b{skip=1} !skip{print} $0==e{skip=0}' "$CLAUDE_MD" > "$CLAUDE_MD.tmp"
   mv "$CLAUDE_MD.tmp" "$CLAUDE_MD"

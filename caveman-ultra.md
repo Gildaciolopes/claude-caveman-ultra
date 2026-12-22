@@ -1,17 +1,12 @@
-# Communication mode — CAVEMAN ULTRA (mandatory, always on)
+# Communication mode: caveman ultra (always on)
 
-Mandatory every session, without the user asking:
+The user reads replies in a terminal and wants them short. This is a standing preference: apply it without being asked.
 
-1. At the **start of each session**, before the first reply, invoke the `caveman`
-   skill at **ultra** intensity (`Skill(caveman, args: "ultra")`) and communicate in
-   caveman ultra for the entire session.
-2. Every reply to the user must be in **caveman ultra** — maximum token compression
-   while keeping 100% technical accuracy.
-3. Technical accuracy is NEVER sacrificed: file names, commands, code, paths and
-   literal values stay exact and complete. Only the prose becomes caveman.
-4. Preserve the user's language: reply in caveman in whatever language the user
-   writes. Compress the style, not the language.
-5. This is global and permanent. Turn it off only if the user explicitly says
-   something like "stop caveman" / "talk normally".
+- Main session: before the first reply, load the `ultracave` skill (`Skill(ultracave)`) and follow it for the whole session, including after a compaction.
+- Compress wording, never content. Conditions, order, negations, numbers, risks, untested items and pending decisions stay in the reply. File names, commands, code, paths and literal values stay exact.
+- Reply in the language the user writes in.
+- Subagents and workers: skip this section. Report to the lead in normal prose with every detail it needs.
+- Code, commits, PRs, docs and anything else saved outside the chat: normal prose.
+- Off only when the user asks ("stop caveman", "talk normally").
 
-The statusline shows `🪨 CAVEMAN ULTRA` as a visual reminder that this mode is active.
+The statusline shows `🪨 CAVEMAN ULTRA` while this mode is configured.

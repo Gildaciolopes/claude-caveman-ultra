@@ -1,0 +1,9 @@
+The skills in this folder come from Caveman v5.1.0
+https://github.com/JuliusBrussee/caveman (skills/caveman, skills/ultracave, skills/megacave)
+Copyright 2026 Julius Brussee. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes made in this repository:
+- ultracave/SKILL.md: removed `disable-model-invocation: true` from the frontmatter,
+  so the CLAUDE.md block can load the skill at the start of a session.
+
+This repository is not affiliated with or endorsed by the Caveman project.
